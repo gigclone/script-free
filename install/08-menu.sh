@@ -1,6 +1,6 @@
 #!/bin/bash
 source /etc/gratis/common.sh
-for f in menu menu-ssh menu-vmess menu-vless menu-trojan menu-ss add-ssh del-ssh list-ssh xray-common add-vmess add-vless add-trojan add-ss list-xray del-xray restart-service change-domain menu-slowdns slowdns-info limit-ip expired-cleaner quota-checker cek-login renew-akun trial-akun info-akun; do
+for f in menu menu-ssh menu-vmess menu-vless menu-trojan menu-ss add-ssh del-ssh list-ssh xray-common add-vmess add-vless add-trojan add-ss list-xray del-xray restart-service change-domain menu-slowdns slowdns-info limit-ip expired-cleaner quota-checker cek-login renew-akun trial-akun info-akun auto-backup-github; do
     tmp="$(mktemp)"
     if wget --prefer-family=IPv4 --timeout=15 --tries=3 -q -O "$tmp" "$REPO_RAW/menu/$f.sh?v=$(date +%s)" && [ -s "$tmp" ] && bash -n "$tmp"; then
         install -m 755 "$tmp" "/usr/sbin/$f"
@@ -28,13 +28,13 @@ systemctl enable --now limit-ip >/dev/null 2>&1 || true
 systemctl restart limit-ip 2>/dev/null || true
 
 # menu otomatis saat login SSH interaktif (root)
-cat > /etc/profile.d/gratis-menu.sh auto-backup-github.sh <<'EOF'
+cat > /etc/profile.d/gratis-menu.sh <<'EOF'
 # KAMPRET DASAR: tampilkan menu saat masuk VPS
 if [ -n "$PS1" ] && [ "$(id -u)" = "0" ] && [ -x /usr/sbin/menu ]; then
     menu
 fi
 EOF
-chmod 644 /etc/profile.d/gratis-menu.sh auto-backup-github.sh
+chmod 644 /etc/profile.d/gratis-menu.sh
 
 for svc in expired-cleaner quota-checker; do
     cat > /etc/systemd/system/$svc.service <<EOF
