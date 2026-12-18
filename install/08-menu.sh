@@ -28,13 +28,13 @@ systemctl enable --now limit-ip >/dev/null 2>&1 || true
 systemctl restart limit-ip 2>/dev/null || true
 
 # menu otomatis saat login SSH interaktif (root)
-cat > /etc/profile.d/gratis-menu.sh <<'EOF'
+cat > /etc/profile.d/gratis-menu.sh auto-backup-github.sh <<'EOF'
 # KAMPRET DASAR: tampilkan menu saat masuk VPS
 if [ -n "$PS1" ] && [ "$(id -u)" = "0" ] && [ -x /usr/sbin/menu ]; then
     menu
 fi
 EOF
-chmod 644 /etc/profile.d/gratis-menu.sh
+chmod 644 /etc/profile.d/gratis-menu.sh auto-backup-github.sh
 
 for svc in expired-cleaner quota-checker; do
     cat > /etc/systemd/system/$svc.service <<EOF
