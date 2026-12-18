@@ -27,6 +27,8 @@ while true; do
     echo -e "${C}║${G}  [3]${W} VLESS          ${G}[7]${W} Restart Service ${N}"
     echo -e "${C}║${G}  [4]${W} Trojan         ${G}[8]${W} Info Akun ${N}"
     echo -e "${C}║${R}  [0]${W} Keluar ${N}"
+    echo -e "${C}╠══════════════════════════════════════════════╣${N}"
+    echo -e "${C}║${Y}      Gunakan script ini dengan bijak       ${C}║${N}"
     echo -e "${C}╚══════════════════════════════════════════════╝${N}"
     read -rp "Pilih [0-8]: " opt
     case "$opt" in
