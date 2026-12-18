@@ -63,4 +63,5 @@ echo "Xray         : VMess/VLESS/Trojan/SS WS+gRPC 80/443"
 echo "Menu         : ketik menu"
 echo "=========================================="
 systemctl is-active ssh nginx xray slowdns fail2ban || true
-read -rp "Tekan Enter untuk keluar..." _
+read -rp "Tekan Enter untuk reboot VPS..." _
+reboot
