@@ -1,25 +1,33 @@
 #!/bin/bash
-# menu - KAMPRET DASAR (minimal)
+# menu - KAMPRET DASAR
+R='\033[1;31m'; G='\033[1;32m'; Y='\033[1;33m'; C='\033[1;36m'; W='\033[1;37m'; N='\033[0m'
+svc() { systemctl is-active --quiet "$1" && echo -e "${G}ON${N}" || echo -e "${R}OFF${N}"; }
 while true; do
     clear
     DOMAIN=$(cat /etc/gratis/domain 2>/dev/null)
     NS=$(cat /etc/gratis/slowdns/ns-domain 2>/dev/null)
-    echo "=========================================="
-    echo "           KAMPRET DASAR"
-    echo "=========================================="
-    echo "Domain : ${DOMAIN:-}"
-    [ -n "$NS" ] && echo "NS     : $NS"
-    echo "------------------------------------------"
-    echo " 1. SSH"
-    echo " 2. VMess"
-    echo " 3. VLESS"
-    echo " 4. Trojan"
-    echo " 5. Shadowsocks"
-    echo " 6. SlowDNS"
-    echo " 7. Restart Service"
-    echo " 8. Info Akun"
-    echo " 0. Keluar"
-    echo "------------------------------------------"
+    IP=$(curl -s -4 --max-time 3 ipinfo.io/ip)
+    OS=$(. /etc/os-release 2>/dev/null; echo "$PRETTY_NAME")
+    RAM=$(free -m | awk '/Mem:/{printf "%d/%d MB",$3,$2}')
+    UPTIME=$(uptime -p | sed 's/up //')
+    echo -e "${C}╔══════════════════════════════════════════════╗${N}"
+    echo -e "${C}║${Y}           ∆  KAMPRET DASAR  ∆               ${C}║${N}"
+    echo -e "${C}╠══════════════════════════════════════════════╣${N}"
+    echo -e "${C}║${W} Domain : ${DOMAIN:-} ${N}"
+    [ -n "$NS" ] && echo -e "${C}║${W} NS     : $NS ${N}"
+    echo -e "${C}║${W} IP     : ${IP:-} ${N}"
+    echo -e "${C}║${W} OS     : ${OS:-} ${N}"
+    echo -e "${C}║${W} RAM    : $RAM ${N}"
+    echo -e "${C}║${W} Uptime : $UPTIME ${N}"
+    echo -e "${C}╠══════════════════════════════════════════════╣${N}"
+    echo -e "${C}║${W} SSH $(svc ssh)  Xray $(svc xray)  Nginx $(svc nginx)  SlowDNS $(svc slowdns) ${N}"
+    echo -e "${C}╠══════════════════════════════════════════════╣${N}"
+    echo -e "${C}║${G}  [1]${W} SSH            ${G}[5]${W} Shadowsocks ${N}"
+    echo -e "${C}║${G}  [2]${W} VMess          ${G}[6]${W} SlowDNS ${N}"
+    echo -e "${C}║${G}  [3]${W} VLESS          ${G}[7]${W} Restart Service ${N}"
+    echo -e "${C}║${G}  [4]${W} Trojan         ${G}[8]${W} Info Akun ${N}"
+    echo -e "${C}║${R}  [0]${W} Keluar ${N}"
+    echo -e "${C}╚══════════════════════════════════════════════╝${N}"
     read -rp "Pilih [0-8]: " opt
     case "$opt" in
         1) menu-ssh ;; 2) menu-vmess ;; 3) menu-vless ;;
