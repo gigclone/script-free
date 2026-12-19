@@ -32,16 +32,16 @@ while true; do
     echo -e "${C}║${G}  [1]${C} SSH            ${G}[5]${C} Shadowsocks ${N}"
     echo -e "${C}║${G}  [2]${C} VMess          ${G}[6]${C} SlowDNS ${N}"
     echo -e "${C}║${G}  [3]${C} VLESS          ${G}[7]${Y} Restart Service ${N}"
-    echo -e "${C}║${G}  [4]${C} Trojan         ${G}[8]${Y} Info Akun      ${G}[9]${Y} Usage ${N}"
+    echo -e "${C}║${G}  [4]${C} Trojan         ${G}[8]${Y} Info Akun ${N}"
     echo -e "${C}║${R}  [0]${R} Keluar ${N}"
     echo -e "${C}╠══════════════════════════════════════════════╣${N}"
     echo -e "${C}║${Y}      Gunakan script ini dengan bijak       ${C}║${N}"
     echo -e "${C}╚══════════════════════════════════════════════╝${N}"
-    read -rp "Pilih [0-9]: " opt
+    read -rp "Pilih [0-8]: " opt
     case "$opt" in
         1) menu-ssh ;; 2) menu-vmess ;; 3) menu-vless ;;
         4) menu-trojan ;; 5) menu-ss ;; 6) menu-slowdns ;;
-        7) restart-service ;; 8) info-akun ;; 9) usage ;; 0) exit 0 ;;
+        7) restart-service ;; 8) info-akun ;; 0) exit 0 ;;
         *) echo "Pilihan tidak dikenal." ;;
     esac
     echo; read -rp "Tekan Enter untuk kembali..." _

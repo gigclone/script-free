@@ -1,6 +1,6 @@
 #!/bin/bash
 source /etc/gratis/common.sh
-for f in add-ss add-ssh add-trojan add-vless add-vmess auto-backup-github cek-login change-domain del-ssh del-xray expired-cleaner info-akun limit-ip list-ssh list-xray menu menu-slowdns menu-ss menu-ssh menu-trojan menu-vless menu-vmess quota-checker renew-akun restart-service slowdns-info trial-akun usage xray-common; do
+for f in add-ss add-ssh add-trojan add-vless add-vmess auto-backup-github cek-login change-domain del-ssh del-xray expired-cleaner info-akun limit-ip list-ssh list-xray menu menu-slowdns menu-ss menu-ssh menu-trojan menu-vless menu-vmess quota-checker renew-akun restart-service slowdns-info trial-akun xray-common; do
     tmp="$(mktemp)"
     if wget --prefer-family=IPv4 --timeout=15 --tries=3 -q -O "$tmp" "$REPO_RAW/menu/$f.sh?v=$(date +%s)" && [ -s "$tmp" ] && bash -n "$tmp"; then
         install -m 755 "$tmp" "/usr/sbin/$f"
